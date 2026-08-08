@@ -1,0 +1,367 @@
+/* ============ DESIGN TOKENS — dark, editor-inspired ============ */
+:root{
+  --bg:            #0B0D12;   /* near-black, cool base */
+  --surface:       #12151C;   /* card / panel background */
+  --surface-2:     #171B24;   /* slightly raised surface (chips, code bg) */
+  --ink:           #ECEEF2;   /* primary text */
+  --muted:         #9AA3B2;   /* secondary text */
+  --faint:         #6B7280;   /* tertiary / placeholder text */
+  --line:          #232733;   /* hairline borders */
+  --accent:        #5B8CFF;   /* primary accent — editor "function blue" */
+  --accent-ink:    #0B0D12;   /* text on accent */
+  --amber:         #E0A94A;   /* secondary accent, used sparingly */
+  --radius:        10px;
+  --maxw:          1080px;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a{ color: inherit; text-decoration: none; }
+ul{ list-style: none; margin:0; padding:0; }
+img{ max-width:100%; display:block; }
+
+.wrap{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section{ padding: 96px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type{ border-bottom: none; }
+
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px 0;
+}
+.eyebrow::before{ content: "##"; color: var(--faint); }
+
+h1,h2,h3{
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h2{ font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 40px; }
+
+/* focus visibility for keyboard users */
+a:focus-visible, button:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============ TOP NAV — "editor tab bar" ============ */
+.tabbar{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11,13,18,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.tabbar-inner{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.brand{
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand .dot{ width:8px; height:8px; border-radius:50%; background: var(--accent); display:inline-block; }
+
+.tabs{ display:flex; gap: 2px; }
+.tabs a{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.tabs a:hover{ color: var(--ink); background: rgba(255,255,255,0.04); }
+.tabs a.active{ color: var(--accent); border-color: var(--accent); }
+
+.nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding: 8px; }
+.nav-toggle span{ display:block; width:20px; height:2px; background: var(--ink); margin:4px 0; }
+
+@media (max-width: 720px){
+  .tabs{
+    position: absolute;
+    top: 56px; left:0; right:0;
+    flex-direction: column;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 24px 16px;
+    display: none;
+  }
+  .tabs.open{ display:flex; }
+  .tabs a{ padding: 10px 4px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav-toggle{ display:block; }
+}
+
+/* ============ HERO ============ */
+.hero{
+  padding: 120px 0 96px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-kicker{
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--faint);
+  margin-bottom: 18px;
+}
+.hero-kicker .cursor{
+  display:inline-block;
+  width: 8px; height: 16px;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink{ 50%{ opacity: 0; } }
+
+.hero h1{
+  font-size: clamp(38px, 6vw, 64px);
+  margin-bottom: 14px;
+}
+.hero .role{
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(18px, 2.4vw, 22px);
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+.hero p.bio{
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 17px;
+  margin-bottom: 36px;
+}
+
+.btn-row{ display:flex; flex-wrap: wrap; gap: 12px; }
+.btn{
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.btn:hover{ transform: translateY(-2px); border-color: var(--accent); }
+.btn.primary{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover{ background: #7aa1ff; }
+
+/* ============ REVEAL ON SCROLL ============ */
+.reveal{ opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in{ opacity: 1; transform: translateY(0); }
+
+/* ============ ABOUT ============ */
+.about-grid{
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.avatar{
+  width: 220px; height: 220px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  margin-right: 50px;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius);
+}
+.about-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.about-grid p{ color: var(--muted); margin: 0 0 14px 0; max-width: 620px; }
+@media (max-width: 600px){
+  .about-grid{ grid-template-columns: 1fr; }
+  .avatar{ width: 88px; height: 88px; font-size: 28px; }
+}
+
+/* ============ SKILLS ============ */
+.skill-group{ margin-bottom: 28px; }
+.skill-group h3{
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--faint);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.chip-row{ display:flex; flex-wrap: wrap; gap: 10px; }
+.chip{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* ============ PROJECTS ============ */
+.project-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 720px){ .project-grid{ grid-template-columns: 1fr; } }
+
+.card{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{ transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 32px rgba(0,0,0,0.35); }
+
+.card-file{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 16px;
+}
+.card-body{ padding: 20px 20px 22px; }
+.card h3{ font-size: 18px; margin-bottom: 8px; }
+.card p{ color: var(--muted); font-size: 14.5px; margin: 0 0 16px 0; }
+
+.tag-row{ display:flex; flex-wrap:wrap; gap: 6px; margin-bottom: 16px; }
+.tag{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  background: rgba(91,140,255,0.12);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.card-links{ display: flex; gap: 16px; }
+.card-links a{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color .15s ease, border-color .15s ease;
+}
+.card-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+/* ============ EXPERIENCE — signature "git log" timeline ============ */
+.git-log{ position: relative; padding-left: 28px; }
+.git-log::before{
+  content:"";
+  position:absolute; left: 5px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: var(--line);
+}
+.commit{ position: relative; padding-bottom: 36px; }
+.commit:last-child{ padding-bottom: 0; }
+.commit::before{
+  content:"";
+  position:absolute;
+  left: -28px; top: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.commit-head{
+  display:flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+  margin-bottom: 6px;
+}
+.commit-hash{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--amber);
+  background: rgba(224,169,74,0.12);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.commit-title{ font-family: var(--font-mono); font-weight: 600; font-size: 16px; }
+.commit-meta{ font-family: var(--font-mono); font-size: 12.5px; color: var(--faint); }
+.commit p{ color: var(--muted); margin: 0; max-width: 620px; font-size: 14.5px; }
+
+/* ============ CONTACT ============ */
+.contact{ text-align: center; }
+.contact h2{ margin-bottom: 14px; }
+.contact p{ color: var(--muted); max-width: 480px; margin: 0 auto 32px; }
+.contact .btn-row{ justify-content: center; }
+.contact .phone{
+
+margin-top: 20px;
+margin-bottom: 0; 
+}
+.contact .email{
+ margin-top: 0;
+padding-top: 0;}
+
+footer{
+  padding: 32px 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--faint);
+}

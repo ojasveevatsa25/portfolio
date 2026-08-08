@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ojasvee Vatsa — Computer Science Engineer</title>
+<meta name="description" content="Portfolio of Ojasvee Vatsa, Computer Science Engineering student at IIT Patna." />
+
+<!-- Fonts: a mono face for headers/labels (nods to code), a humanist sans for body copy -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <div class="tabbar">
+    <div class="tabbar-inner">
+      <div class="brand"><span class="dot"></span>PORTFOLIO</div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="tabs" id="tabs">
+        <li><a href="#about" data-tab>ABOUT ME</a></li>
+        <li><a href="#skills" data-tab>SKILLS</a></li>
+        <li><a href="#projects" data-tab>PROJECTS</a></li>
+        <li><a href="#experience" data-tab>POR</a></li>
+        <li><a href="#contact" data-tab>CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-kicker"><span class="cursor"></span></div>
+      <h1>Ojasvee Vatsa</h1>
+      <div class="role">Computer Science Engineering Student @ IIT Patna</div>
+      <p class="bio">
+        CSE undergrad at IIT Patna with a background in competitive programming and full-stack
+        web development. I like building things end-to-end — from React frontends to
+        in-browser tools that actually run code.
+      </p>
+      <div class="btn-row">
+        <!-- EDIT: replace href values with your real links -->
+        <a class="btn" href="https://github.com/ojasveevatsa25" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ojasvee-vatsa-a95126382/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">ABOUT ME</p>
+      <div class="about-grid reveal">
+        <div class="avatar"> <img src="image.jpeg" alt="My Photo"></div>
+        <div class="txtcontainer">
+          <p>
+            I'm a B.Tech Computer Science and Engineering student at the Indian Institute of
+            Technology Patna, currently holding an 8.58 CGPA. My interests span web development,
+            full-stack engineering, and competitive programming.
+          </p>
+          <p>
+            Alongside coursework in Data Structures &amp; Algorithms, Probability &amp; Statistics,
+            Linear Algebra, and Calculus, I stay involved outside the classroom — coordinating
+            events for TEDxIITPatna and InVisionX, and contributing to Yavanika Dramatics Society
+            and HOOT Debating Society.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow">SKILLS</p>
+      <h2>What I work with</h2>
+
+      <div class="skill-group reveal">
+        <h3>programming</h3>
+        <div class="chip-row">
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">Python</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3>web</h3>
+        <div class="chip-row">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">React.js</span>
+          <span class="chip">Next.js</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3>libraries &amp; tools</h3>
+        <div class="chip-row">
+          <span class="chip">Pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">VS Code</span>
+          <span class="chip">Jupyter Notebook</span>
+          <span class="chip">Linux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow">PROJECTS</p>
+      <h2>Things I've built</h2>
+
+      <div class="project-grid">
+        <div class="card reveal">
+          <div class="card-file"></div>
+          <div class="card-body">
+            <h3>NoteSync</h3>
+            <p>
+              A productivity app combining timestamped note-taking with an integrated in-browser
+              code editor. Notes persist client-side, and the editor connects to the Judge0 API
+              to compile and run code in multiple languages without leaving the app.
+            </p>
+            <div class="tag-row">
+              <span class="tag">React.js</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Judge0 API</span>
+              <span class="tag">Local Storage</span>
+            </div>
+            <div class="card-links">
+              <!-- EDIT: add your real links -->
+              <a href="https://github.com/ojasveevatsa25/learnsync" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://notesynceasylearning.netlify.app/" target="_blank" rel="noopener">Live demo ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-file"></div>
+          <div class="card-body">
+            <h3>AI Tic Tac Toe</h3>
+            <p>
+              A web-based Tic Tac Toe game with Human vs Human and Human vs AI modes across three
+              difficulty levels. The Hard mode runs the Minimax algorithm for an unbeatable AI,
+              with real-time state updates, win detection, and draw handling.
+            </p>
+            <div class="tag-row">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Minimax</span>
+            </div>
+            <div class="card-links">
+              <!-- EDIT: add your real links -->
+              <a href="https://github.com/ojasveevatsa25/tictactoe" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://tectactogame.netlify.app/" target="_blank" rel="noopener">Live demo ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE — git-log style timeline ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow">PORs</p>
+      <h2>POSITIONS OF RESPONSIBILITY</h2>
+
+      <div class="git-log">
+        <div class="commit reveal">
+          <div class="commit-head">
+            <span class="commit-hash"></span>
+            <span class="commit-title">Planning &amp; Curation Sub-Coordinator — TEDxIITPatna</span>
+          </div>
+          <div class="commit-meta">2026 — Present</div>
+          <p>Helping plan and curate content and speakers for the TEDx event at IIT Patna.</p>
+        </div>
+
+        <div class="commit reveal">
+          <div class="commit-head">
+            <span class="commit-hash"></span>
+            <span class="commit-title">Outreach &amp; Guest Experience Sub-Coordinator — InVisionX, IIT Patna</span>
+          </div>
+          <div class="commit-meta">2026 — Present</div>
+          <p>Coordinating outreach and guest experience for InVisionX at IIT Patna.</p>
+        </div>
+
+        <div class="commit reveal">
+          <div class="commit-head">
+            <span class="commit-hash"></span>
+            <span class="commit-title">Sub-Coordinator — Yavanika Dramatics Society, IIT Patna</span>
+          </div>
+          <div class="commit-meta">2025 — Present</div>
+          <p>Part of the coordinating team for IIT Patna's dramatics society.</p>
+        </div>
+
+        <div class="commit reveal">
+          <div class="commit-head">
+            <span class="commit-hash"></span>
+            <span class="commit-title">Core Team Member — HOOT Debating Society, IIT Patna</span>
+          </div>
+          <div class="commit-meta">2025 — Present</div>
+          <p>Core team member of IIT Patna's debating society.</p>
+        </div>
+
+        <div class="commit reveal">
+          <div class="commit-head">
+            <span class="commit-hash"></span>
+            <span class="commit-title">B.Tech, Computer Science &amp; Engineering — IIT Patna</span>
+          </div>
+          <div class="commit-meta">2025 — Present · CGPA 8.58</div>
+          <p>Coursework in Data Structures &amp; Algorithms, Probability &amp; Statistics, Linear Algebra, Calculus.</p>
+        </div>
+
+        <div class="commit reveal">
+          <div class="commit-head">
+            <span class="commit-hash"></span>
+            <span class="commit-title">Indore District Topper — Class XII Board Examination</span>
+          </div>
+          <div class="commit-meta">2025 · 96.2%</div>
+          <p>Topped the Indore district in the Madhya Pradesh Board Class XII examination.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap contact">
+      <p class="eyebrow" style="justify-content:center;">CONTACT</p>
+      <h2>Let's build something</h2>
+      <p>I'm always looking to learn, grow, and take on new challenges. Open to internships, collaborations, and opportunities to build meaningful things while learning along the way.</p>
+      <div class="btn-row">
+        <!-- EDIT: replace with your real GitHub / LinkedIn links -->
+        <a class="btn" href="https://github.com/ojasveevatsa25" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ojasvee-vatsa-a95126382/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="phone">+91-9479986542</p>
+      <p class ="email">ojasvee_2501cs51@iitp.ac.in</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Ojasvee Vatsa — built with HTML, CSS &amp; vanilla JS
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
